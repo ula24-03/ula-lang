@@ -1,0 +1,25 @@
+﻿print "ULA LANG READY"
+
+let a = 25
+let b = 15
+
+print "Yigindi:"
+print a + b
+
+print "Kopaytma:"
+print a * b
+
+if a > b
+    print "Shart ishladi"
+else
+    print "Else ishladi"
+end
+
+let i = 0
+
+repeat 5
+    let i = i + 1
+    print i
+end
+
+print "SUCCESS"
