@@ -1,4 +1,4 @@
-﻿import tkinter as tk
+import tkinter as tk
 from tkinter import filedialog, messagebox
 from pathlib import Path
 import subprocess
@@ -9,8 +9,15 @@ import sys
 import re
 import os
 
-ROOT = Path(__file__).resolve().parents[1]
-ENGINE = ROOT / "src" / "interpreter.py"
+FROZEN = getattr(sys, "frozen", False)
+
+if FROZEN:
+    ROOT = Path(sys.executable).resolve().parent
+    ENGINE = ROOT / "ula.exe"
+else:
+    ROOT = Path(__file__).resolve().parents[1]
+    ENGINE = ROOT / "src" / "interpreter.py"
+
 
 BG = "#0d1117"
 PANEL = "#161b22"
@@ -419,11 +426,14 @@ class Studio:
             path = file.name
 
         self.start_process(
-            [sys.executable, "-u", str(ENGINE), path],
+            [str(ENGINE), path] if FROZEN else [sys.executable, "-u", str(ENGINE), path],
             path
         )
 
     def run_tests(self):
+        if FROZEN:
+            self.write_output("Source tests require the development edition.\n")
+            return
         self.start_process([
             sys.executable, "-u", "-m",
             "unittest", "discover", "-s", "tests", "-v"
